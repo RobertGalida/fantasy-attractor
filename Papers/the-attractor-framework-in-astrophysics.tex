@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+
+\title{\bfseries The Attractor Framework in Astrophysics: Persistence, Entropy, and Gravitational Systems}
+\author{Robert Galida\thanks{Fantasy Attractor Research Program}}
+\date{July 2026}
+
+\newcommand{\sex}{\sigma_{\mathrm{excess}}}
+\newcommand{\sss}{\sigma_{\mathrm{ss}}}
+\newcommand{\Te}{T_{\mathrm{eff}}}
+\newcommand{\LGW}{L_{\mathrm{GW}}}
+\newcommand{\Ptide}{P_{\mathrm{tide}}}
+\newcommand{\Ldisk}{L_{\mathrm{disk}}}
+\newcommand{\Eirrev}{\dot{E}_{\mathrm{irrev}}}
+\newcommand{\Ess}{\dot{E}_{\mathrm{ss}}}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+The attractor framework provides a domain-general vocabulary for describing persistence and change across physical, biological, cognitive, and social systems. This paper extends the framework to astrophysical dissipative systems. We distinguish between conservative gravitational dynamics --- which define families of stable invariant solutions --- and dissipative processes --- which select and can stabilize particular configurations within those families.
+
+\medskip
+\noindent The central thesis is:
+\begin{quote}
+\textbf{Gravity defines the landscape. Dissipation selects the configuration.}
+\end{quote}
+
+\noindent We provide an operational definition of the excess entropy production functional $\sex$ for gravitational systems, grounding the persistence functional $D_\infty = \int \sex \, dt$ in physical dissipation rates above steady-state baselines. We show that:
+\begin{itemize}
+\item Orbital circularization is a dissipative process driven by gravitational radiation and tidal friction
+\item Tidal locking is an asymptotically stable state reached through dissipative evolution
+\item Planetary systems settle into metastable low-dissipation configurations through dissipative processes in protoplanetary disks
+\item Binary inspirals provide a natural setting for the framework's persistence functional
+\end{itemize}
+The framework's contribution is not a new mechanism of orbital evolution, but a unifying description of persistence across disparate dissipative systems using a common mathematical quantity: the persistence functional.
+
+\medskip
+\noindent\textbf{Keywords:} attractor framework, astrophysics, gravitational radiation, tidal locking, orbital circularization, dissipative structures, Hamiltonian dynamics, planetary systems, binary inspirals, excess entropy production
+\end{abstract}
+
+\section{Introduction}
+
+The attractor framework has been developed to describe persistence and change across physical, biological, cognitive, and social systems. The core claim is that every dissipative system maintains its attractor through continuous reconfiguration, and that reconfiguration generates excess entropy.
+
+This paper extends the framework to astrophysical dissipative systems. The key insight is a distinction that is often blurred in the literature:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Concept} & \textbf{Role} \\
+\midrule
+Conservative gravitational dynamics & Defines the landscape of possible configurations (orbits, resonances, stable solutions) \\
+Dissipative processes & Select and can stabilize particular configurations within that landscape \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Gravity does not provide attractors in the dynamical systems sense --- Hamiltonian systems conserve phase-space volume and do not have attractors. However, when dissipative processes are added, the system evolves toward particular asymptotically stable configurations within the family of invariant solutions. The circular orbit is not a dynamical attractor of pure Newtonian gravity; it is the endpoint of dissipative evolution (tidal friction, gravitational radiation, gas drag).
+
+This distinction is central to the paper. Gravity defines the landscape; dissipation determines which configuration is reached.
+
+\textbf{What is new:} Existing astrophysical theory explains \textit{how} dissipative mechanisms drive orbital evolution. The attractor framework proposes a common mathematical quantity --- the persistence functional --- that measures the cumulative irreversible cost of approaching an asymptotically stable configuration. The novelty is therefore not a new mechanism of orbital evolution, but a unifying description of persistence across disparate dissipative systems.
+
+\section{Conservative vs.\ Dissipative Systems}
+
+\subsection{Hamiltonian Dynamics}
+
+A conservative Hamiltonian system preserves phase-space volume (Liouville's theorem). It does not have attractors in the dynamical systems sense. Orbits are determined by initial conditions and remain on their invariant tori (Arnold, 1989).
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Property} & \textbf{Implication} \\
+\midrule
+No phase-space contraction & No attractors \\
+Time-reversible & No arrow of time \\
+Energy conserved & No dissipation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Dissipative Dynamics}
+
+When dissipative processes are added, the system loses energy and angular momentum. Phase-space volume contracts, and asymptotically stable states can emerge. For foundational treatments of irreversible thermodynamics, see Onsager (1931) and Prigogine (1947).
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Property} & \textbf{Implication} \\
+\midrule
+Phase-space contraction & Asymptotically stable states appear \\
+Time-irreversible & Arrow of time \\
+Energy lost & Entropy generated \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Framework's Position}
+
+The framework treats gravity as defining the landscape of possible configurations. Dissipation determines which of those configurations are actually reached.
+
+\begin{quote}
+\textbf{Gravity defines the landscape. Dissipation selects the configuration.}
+\end{quote}
+
+This is the core insight of the paper.
+
+\section{The Gravitational Persistence Functional}
+
+\subsection{Excess Entropy Production}
+
+Following Galida (2026c), the excess entropy production rate is defined as:
+\begin{equation}
+\sex(x) = \sigma(x) - \sss(x)
+\end{equation}
+where $\sigma(x)$ is the total entropy production rate and $\sss(x)$ is the steady-state baseline rate at the attractor.
+
+For gravitational systems, we propose:
+\begin{equation}
+\sex = \frac{\Eirrev - \Ess}{\Te}
+\end{equation}
+where $\Eirrev$ is the total irreversible energy loss rate, $\Ess$ is the steady-state baseline loss rate at the attractor, and $\Te$ is an effective temperature.
+
+\textbf{This decomposition ensures $\sex \to 0$ at the attractor}, avoiding the divergence problem that would arise from integrating raw dissipation rates over infinite time. Systems that continue to dissipate at a steady baseline (e.g., a circular binary emitting GWs, a tidally locked moon with residual eccentricity-driven heating) contribute only their \textit{excess} above baseline to the persistence cost.
+
+\subsection{Domain-Specific Definitions}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Process} & \textbf{Total $\dot{E}$} & \textbf{Baseline $\Ess$} & \textbf{$\sex$} \\
+\midrule
+Orbital circularization & $\LGW(e)$ & $\LGW(e{=}0)$ & $[\LGW(e) - \LGW(0)]/\Te$ \\
+Tidal locking & $\Ptide(\Omega, e)$ & $\Ptide(\Omega{=}n, e)$ & $[\Ptide(\Omega,e) - \Ptide(n,e)]/\Te$ \\
+Disk dissipation & $\Ldisk$ & $\Ldisk, \mathrm{ss}$ & $[\Ldisk - \Ldisk, \mathrm{ss}]/\Te$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Persistence Functional}
+
+\textbf{Definition 1 (Gravitational Persistence Functional).} For a finite horizon $T > 0$:
+\begin{equation}
+D_T(x) = \int_0^T \sex(\phi_t(x)) \, dt
+\end{equation}
+
+For trajectories that converge to the attractor:
+\begin{equation}
+D_\infty(x) = \int_0^\infty \sex(\phi_t(x)) \, dt
+\end{equation}
+
+\textbf{Interpretation:} $D_\infty(x)$ measures the total \textit{excess} entropy generated during the approach to an asymptotically stable configuration --- the cumulative cost of reconfiguration above the steady-state baseline.
+
+\textbf{Note on gravitational wave entropy:} Classical gravitational waves are coherent radiation and do not automatically carry large thermodynamic entropy. The entropy associated with gravitational wave emission arises from coarse-graining the wave's phase space or from the generalized entropy increase of the sources (e.g., black hole horizons). The proposed definition $\sex = [\LGW(e) - \LGW(0)]/\Te$ isolates the eccentricity-specific excess above the circular-orbit baseline. Constructing an explicit entropy functional for gravitational radiation remains an open problem.
+
+\section{Orbital Circularization}
+
+\subsection{The Phenomenon}
+
+Binary systems (stars, black holes, planets) often have elliptical orbits. Over time, these orbits tend to \textbf{circularize} --- the eccentricity decreases and the orbit becomes more circular.
+
+This is a dissipative process. The system loses energy and angular momentum through:
+\begin{itemize}
+\item \textbf{Gravitational radiation} (for compact objects)
+\item \textbf{Tidal friction} (for fluid bodies)
+\item \textbf{Gas drag} (for protoplanetary disks)
+\end{itemize}
+
+\subsection{Framework Interpretation}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Role} \\
+\midrule
+The landscape & Family of Keplerian orbits (all ellipses) \\
+Asymptotically stable state & Circular orbit (endpoint of dissipative evolution) \\
+The dissipation & Gravitational radiation, tidal friction, gas drag \\
+The cost & $\sex = [\LGW(e) - \LGW(0)]/\Te$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The framework proposes:
+\begin{equation}
+\kappa \propto \frac{1}{D_\infty}
+\end{equation}
+where $\kappa$ is the circularization rate and $D_\infty = \int \sex \, dt$ is the cumulative excess entropy production during circularization.
+
+\subsection{The Peters \& Mathews Formula}
+
+The foundational computation of the gravitational-wave power from a Keplerian orbit was given by Peters \& Mathews (1963). The secular decay of semi-major axis and eccentricity was derived by Peters (1964):
+\begin{equation}
+\frac{da}{dt} = -\frac{64}{5} \frac{G^3 m_1 m_2 (m_1 + m_2)}{c^5 a^3 (1 - e^2)^{7/2}} \left(1 + \frac{73}{24} e^2 + \frac{37}{96} e^4\right)
+\end{equation}
+\begin{equation}
+\frac{de}{dt} = -\frac{304}{15} \frac{G^3 m_1 m_2 (m_1 + m_2)}{c^5 a^4 (1 - e^2)^{5/2}} \, e \left(1 + \frac{121}{304} e^2\right)
+\end{equation}
+
+\textbf{Framework Interpretation:} The decay of eccentricity $e \to 0$ is the approach to the asymptotically stable state. The excess entropy production is the eccentricity-dependent component of the gravitational wave luminosity:
+\begin{equation}
+\sex = \frac{\LGW(e) - \LGW(0)}{\Te}
+\end{equation}
+This quantity vanishes as $e \to 0$, consistent with the $e$-proportionality of the $de/dt$ equation. Orbital eccentricity may serve as an experimentally accessible proxy for the cumulative excess entropy production.
+
+\section{Binary Inspirals}
+
+\subsection{The Phenomenon}
+
+Binary systems of compact objects (neutron stars, black holes) lose energy through gravitational radiation. The orbit shrinks and the binary inspirals.
+
+This is one of the most direct applications of the framework. The inspiral is a dissipative process driven by gravitational wave emission. For general relativistic treatments of binary dynamics and the geometry of spacetime, see Carroll (2004), Schutz (2009), Wald (1984), and Misner, Thorne \& Wheeler (1973).
+
+\subsection{Framework Interpretation}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Role} \\
+\midrule
+The landscape & Family of binary orbits \\
+Asymptotically stable state & Quasi-circular orbit (endpoint of circularization) \\
+The dissipation & Gravitational radiation \\
+The cost & $\sex = [\LGW(e) - \LGW(0)]/\Te$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Persistence Functional}
+
+The persistence functional for a binary inspiral is:
+\begin{equation}
+D_\infty = \int_0^\infty \sex(t) \, dt = \int_0^\infty \frac{\LGW(e(t)) - \LGW(0)}{\Te} \, dt
+\end{equation}
+
+\textbf{Note on circularization:} For compact-object binaries, eccentricity damps on a much shorter timescale than the inspiral itself. Gravitational radiation circularizes the orbit well before merger, so the system reaches a quasi-circular state as a near-asymptotic limit before the final coalescence.
+
+\textbf{Hypothesis:} The inspiral time $\tau$ is inversely proportional to $D_\infty$:
+\begin{equation}
+\kappa = \frac{1}{\tau} \propto \frac{1}{D_\infty}
+\end{equation}
+
+\section{Tidal Locking}
+
+\subsection{The Phenomenon}
+
+Tidal locking occurs when a body's rotational period equals its orbital period. The Moon is tidally locked to Earth. Many exoplanets in the habitable zone are expected to be tidally locked.
+
+Tidal locking is a dissipative process. Tidal friction converts rotational energy into heat, gradually slowing the body's rotation until it matches its orbital period.
+
+\subsection{Framework Interpretation}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Role} \\
+\midrule
+The landscape & Family of rotational states \\
+Asymptotically stable state & Tidal lock (rotational period = orbital period) \\
+The dissipation & Tidal friction (heat generation) \\
+The cost & $\sex = [\Ptide(\Omega,e) - \Ptide(\Omega{=}n,e)]/\Te$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Hypothesis:} The tidally locked state is a low-dissipation configuration for the system. Once locked, tidal dissipation approaches a minimum. The excess entropy production is the despinning-specific component above whatever baseline eccentricity-driven heating persists after lock.
+
+\subsection{The Tidal Locking Timescale}
+
+The timescale for tidal locking is commonly given as (see, e.g., Murray \& Dermott, 1999):
+\begin{equation}
+\tau_{\mathrm{lock}} \approx \frac{2}{21} \, \frac{Q}{k_2} \, \frac{m}{M} \left(\frac{a}{R}\right)^{6} \frac{1}{\Omega}
+\end{equation}
+where:
+\begin{itemize}
+\item $Q$ is the tidal dissipation factor
+\item $k_2$ is the Love number
+\item $m$ is the mass of the body
+\item $M$ is the mass of the primary
+\item $a$ is the semi-major axis
+\item $R$ is the radius of the body
+\item $\Omega$ is the rotation rate
+\end{itemize}
+(Different derivations use different prefactors depending on the assumed dissipation model; the $(a/R)^6$ scaling is robust.)
+
+\textbf{Hypothesis:} $\kappa = 1/\tau_{\mathrm{lock}}$. The recovery rate is the inverse of the locking timescale. The cumulative excess entropy production is the total tidal heat dissipated during despinning above the post-lock baseline.
+
+\section{Planetary Systems}
+
+\subsection{Formation and Evolution}
+
+Planetary systems form from protoplanetary disks. The disk is a dissipative structure: it loses energy through radiation, viscosity, and accretion.
+
+Over time, the system approaches a stable configuration:
+\begin{itemize}
+\item Planets on nearly circular orbits
+\item Resonances between orbits
+\item Stable spin-orbit states
+\end{itemize}
+For a comprehensive treatment of solar system dynamics and tidal evolution, see Murray \& Dermott (1999).
+
+\subsection{Framework Interpretation}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Role} \\
+\midrule
+The landscape & Family of possible planetary configurations \\
+Metastable configuration & Low-dissipation planetary system \\
+The dissipation & Disk viscosity, radiation, accretion \\
+The cost & $\sex = [\Ldisk - \Ldisk, \mathrm{ss}]/T_{\mathrm{disk}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Hypothesis:} Mature planetary systems approach metastable low-dissipation configurations. The cumulative excess entropy production is the total disk dissipation above the steady-state baseline integrated over the formation epoch.
+
+\section{Entropy Generation in Gravitational Systems}
+
+\subsection{The Subtlety of Gravitational Entropy}
+
+Gravitational waves carry energy. Whether they carry entropy is a more subtle question. Classical gravitational waves are coherent radiation; coherent radiation is not obviously high-entropy. Binary mergers ultimately increase the generalized entropy of spacetime, but the bookkeeping is subtle.
+
+\textbf{Note:} Throughout this paper, entropy generation refers to the irreversible processes associated with tidal heating, viscous dissipation, and the generalized entropy increase accompanying gravitational-wave emission. The precise entropy carried by gravitational radiation remains an active topic.
+
+\subsection{Operational Definition of $\sex$}
+
+For the purposes of this framework, we propose the following operational definition:
+\begin{equation}
+\sex = \frac{\Eirrev - \Ess}{\Te}
+\end{equation}
+where:
+\begin{itemize}
+\item $\Eirrev$ is the total irreversible energy loss rate
+\item $\Ess$ is the steady-state baseline loss rate at the attractor
+\item $\Te$ is an effective temperature for the dissipative process
+\end{itemize}
+This definition ensures $\sex \geq 0$ and vanishes when the system reaches its attractor. For specific astrophysical contexts:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Context} & $\Eirrev$ & $\Ess$ & $\Te$ \\
+\midrule
+Orbital circularization & $\LGW(e)$ & $\LGW(0)$ & Effective GW temperature \\
+Tidal locking & $\Ptide(\Omega, e)$ & $\Ptide(\Omega{=}n, e)$ & Effective body temperature \\
+Disk dissipation & $\Ldisk$ & $\Ldisk, \mathrm{ss}$ & Disk temperature \\
+Black hole mergers & $\LGW$ & $0$ & Hawking temperature of final black hole \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Note:} This is a working hypothesis. Constructing an explicit entropy functional for relativistic gravitational systems remains an open problem. The effective temperature $\Te$ is the primary underdetermined quantity in the framework; its derivation from first principles is a priority for future work.
+
+\section{The Boundary}
+
+The framework's boundary is not absolute zero. It is the \textbf{absence of irreversible processes}. At the boundary, the system becomes conservative and no entropy is generated. Hamiltonian systems exist at nonzero temperature; the boundary is dynamical, not thermal.
+
+\section{Testable Predictions}
+
+\subsection{Core Prediction}
+
+\textbf{Prediction:} The circularization rate $\kappa$ is inversely proportional to the cumulative excess entropy production during circularization.
+\begin{equation}
+\kappa \propto \frac{1}{D_\infty}
+\end{equation}
+
+\subsection{Specific Predictions}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Prediction} & \textbf{Falsification} \\
+\midrule
+Tidal locking timescale correlates with total tidal heat dissipated above baseline & If no correlation, the prediction is falsified \\
+Circularization rate correlates with total eccentricity-dependent GW energy emitted & If no correlation, the prediction is falsified \\
+Planetary system stability correlates with total disk dissipation above steady state & If no correlation, the prediction is falsified \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Open Questions}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Question} & \textbf{Status} \\
+\midrule
+Q1: Gravitational entropy & What is the entropy of a gravitational system? (Penrose, 1965; Hawking \& Ellis, 1973) \\
+Q2: Black hole entropy & How does black hole entropy fit into the framework? \\
+Q3: Entropy of gravitational radiation & Does gravitational radiation carry entropy, and if so, how is it defined? (Zeldovich, 1972) \\
+Q4: Cosmological stability & Do cosmological models admit asymptotically stable late-time solutions? \\
+Q5: Effective temperature for GWs & What is the correct $\Te$ for gravitational wave entropy production? (Galida, 2026d) \\
+Q6: Coarse-graining & What coarse-graining scheme defines the entropy of classical gravitational waves? (Galida, 2026d) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conclusion}
+
+The attractor framework extends naturally to astrophysical dissipative systems. The key insight is a distinction that is often blurred:
+
+\begin{quote}
+\textbf{Gravity defines the landscape. Dissipation selects the configuration.}
+\end{quote}
+
+Conservative gravitational dynamics define families of stable invariant solutions. Dissipative processes --- gravitational radiation, tidal friction, gas drag --- select and can stabilize particular configurations within those families.
+
+The framework does not claim that gravity provides attractors. It claims that the combination of conservative dynamics and dissipative processes produces asymptotically stable states. This is a more accurate and defensible position.
+
+The contribution is not a new mechanism of orbital evolution, but a unifying description of persistence across disparate dissipative systems using a common mathematical quantity: the persistence functional $D_\infty = \int \sex \, dt$, with $\sex$ operationally defined as the rate of irreversible energy loss above steady-state baseline divided by an effective temperature.
+
+\begin{thebibliography}{99}
+
+\bibitem{arnold1989} Arnold, V. I. (1989). \textit{Mathematical Methods of Classical Mechanics}. Springer.
+
+\bibitem{carroll2004} Carroll, S. M. (2004). \textit{Spacetime and Geometry: An Introduction to General Relativity}. Addison-Wesley.
+
+\bibitem{galida2026a} Galida, R. (2026a). ``The Persistence Functional: A Candidate Formal Foundation for the Attractor Framework.'' \textit{Fantasy Attractor}.
+
+\bibitem{galida2026b} Galida, R. (2026b). ``Deriving Corrective Permeability from the Cumulative Deviation Functional.'' \textit{Fantasy Attractor}.
+
+\bibitem{galida2026c} Galida, R. (2026c). ``Excess Entropy Production as a Candidate Universal Cost of Persistence: A Thermodynamic Foundation for the Attractor Framework.'' \textit{Fantasy Attractor}.
+
+\bibitem{galida2026d} Galida, R. (2026d). ``Deep Research Questions on the Attractor Framework.'' \textit{Fantasy Attractor}.
+
+\bibitem{goldreich1966} Goldreich, P., \& Soter, S. (1966). ``Q in the Solar System.'' \textit{Icarus}, 5(1--6), 375--389.
+
+\bibitem{hawking1973} Hawking, S. W., \& Ellis, G. F. R. (1973). \textit{The Large Scale Structure of Space-Time}. Cambridge University Press.
+
+\bibitem{misner1973} Misner, C. W., Thorne, K. S., \& Wheeler, J. A. (1973). \textit{Gravitation}. W. H. Freeman.
+
+\bibitem{murray1999} Murray, C. D., \& Dermott, S. F. (1999). \textit{Solar System Dynamics}. Cambridge University Press.
+
+\bibitem{onsager1931} Onsager, L. (1931). ``Reciprocal Relations in Irreversible Processes.'' \textit{Physical Review}, 37(4), 405--426.
+
+\bibitem{penrose1965} Penrose, R. (1965). ``Gravitational Collapse and Space-Time Singularities.'' \textit{Physical Review Letters}, 14(3), 57--59.
+
+\bibitem{peters1964} Peters, P. C. (1964). ``Gravitational Radiation and the Motion of Two Point Masses.'' \textit{Physical Review}, 136(4B), B1224--B1232.
+
+\bibitem{peters1963} Peters, P. C., \& Mathews, J. (1963). ``Gravitational Radiation from Point Masses in a Keplerian Orbit.'' \textit{Physical Review}, 131(1), 435--440.
+
+\bibitem{prigogine1947} Prigogine, I. (1947). \textit{\'Etude Thermodynamique des Ph\'enom\`enes Irr\'eversibles}. Dunod.
+
+\bibitem{schutz2009} Schutz, B. F. (2009). \textit{A First Course in General Relativity} (2nd ed.). Cambridge University Press.
+
+\bibitem{wald1984} Wald, R. M. (1984). \textit{General Relativity}. University of Chicago Press.
+
+\bibitem{zeldovich1972} Zeldovich, Y. B. (1972). ``A Hypothesis Unifying the Structure and the Entropy of the Universe.'' \textit{Monthly Notices of the Royal Astronomical Society}, 160(1), 1P--4P.
+
+\end{thebibliography}
+
+\vspace{1.2em}
+\noindent\textit{Suggested citation:} Galida, R. S. (2026). The Attractor Framework in Astrophysics: Persistence, Entropy, and Gravitational Systems (Final Edition). \textit{Fantasy Attractor}. Published at: \url{https://fantasyattractor.com/the-attractor-framework-in-astrophysics-persistence-entropy-and-gravitational-systems-robert-galida-july-2026-a/}
+
+\end{document}

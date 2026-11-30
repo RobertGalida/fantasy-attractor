@@ -1,0 +1,480 @@
+% =====================================================================
+% THE ATTRACTOR FRAMEWORK — CORE PAPERS
+% Excess Entropy Production as a Candidate Universal Cost of Persistence
+% A Thermodynamic Foundation for the Attractor Framework
+% Robert Galida, June 2026 [F] (Foundation); revised November 2026.
+% Zenodo record carries the solo credit per the standing ruling.
+% Self-contained; standard packages only; compiles anywhere first try.
+% Corrections append, never erase.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\newcommand{\kappaC}{\kappa}
+\newcommand{\sex}{\sigma_{\mathrm{excess}}}
+
+\title{\textbf{Excess Entropy Production as a Candidate Universal Cost of Persistence}\\[2pt]\large A Thermodynamic Foundation for the Attractor Framework}
+\author{Robert Galida\thanks{Independent Researcher. Correspondence via \url{https://fantasyattractor.com/}.}}
+\date{June 2026 [F] (Foundation); revised November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Deposited on Zenodo:} \url{https://zenodo.org/records/XXXXXXXX}\footnote{Insert the new record number at reservation. The previous deposit line pointed at records/24597314, verified dead on recheck (HTTP 410 Gone), and is struck by the second revision note.}
+
+\medskip
+\noindent\textbf{Revision note (November 2026, first pass).} This version integrates the benchmark's contest with the Maximum Entropy Production Principle and the near-minimization result of Ray \& Boyd (2025): a fourth caveat in \S6.3, a new network-structure prediction in \S7.3 (previous \S7.3 renumbered \S7.4), an extended limitation in \S11, and four new references, plus an engagement with the CCE framework (Fagan 2026) as an added limitation and reference.
+
+\medskip
+\noindent\textbf{Second revision note (November 2026).} A second pass, corrections appending rather than erasing. What changed: the decomposition at this paper's center ($\sigma = \sigma_{ss} + \sex$) is joined to its own lineage in steady-state thermodynamics (new \S4.6: Oono \& Paniconi 1998; Hatano \& Sasa 2001; Dechant, Sasa \& Ito 2022; Yoshimura, Kolchinsky, Dechant \& Ito 2023, kinship priced, not derivation claimed); the two self-citations now carry locatable identifiers (the Persistence Functional carries its record DOI; Deriving Corrective Permeability carries its site URL); a position section is appended (\S12) naming this paper as the thermodynamic realization of the framework's matrix center and pricing the joints to the framework's physical papers; the dead deposit line (records/24597314, verified 410 Gone) is struck pending the new record. What did not change: the abstract, the keywords, every definition, theorem, proof, domain realization, prediction, experimental design, open question, the conclusion, the limitations, and every June and first-pass November claim.
+
+\begin{abstract}
+Every dissipative system maintains its attractor through continuous reconfiguration. Reconfiguration requires work; work generates entropy. The recovery rate $\kappa$ (corrective permeability) is the rate at which a system reconfigures to return to its attractor after perturbation. This paper proposes that $\kappa$ is a measure of excess entropy generation rate.
+
+We develop an abstract persistence cost framework and prove its equivalence to Lyapunov theory. We then identify entropy production as a physical realization of this cost, deriving:
+\[
+\kappa = \inf_x \frac{\delta(x)}{\int_0^\infty \sex(\varphi_t(x))\,dt}
+\]
+where $\sex = \sigma - \sigma_{ss}$ is the excess entropy production rate above the system's steady-state baseline. For physical systems, the baseline is zero (equilibrium); for biological, cognitive, and social systems, the baseline is the steady-state dissipation rate of the healthy, well-coordinated attractor.
+
+This unifies physical, biological, cognitive, and social systems. The framework is grounded in the second law of thermodynamics and non-equilibrium steady-state thermodynamics, not analogy. Empirical predictions are provided for each domain.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} entropy generation, excess entropy production, corrective permeability, attractor framework, dissipative structures, reconfiguration, Lyapunov theory, free energy principle, allostatic load
+
+\section{Introduction}
+
+The attractor framework defines persistence as the ability of a system to maintain its attractor under perturbation. Historically, persistence has been measured kinematically, as distance traveled or time spent away from equilibrium. This paper proposes that the true cost of persistence is thermodynamic: it is the excess entropy generated during reconfiguration and recovery.
+
+Every dissipative system maintains its attractor through continuous reconfiguration. A bacterium reconfigures its metabolism to maintain homeostasis. A brain reconfigures its synaptic connections to maintain predictive models. A society reconfigures its institutions to maintain order. Reconfiguration requires work; work generates entropy. The second law of thermodynamics applies at every level of organization.
+
+We develop an abstract persistence cost framework first, establishing its equivalence to Lyapunov theory. We then identify entropy production as a physical realization of this cost, deriving the relationship between corrective permeability and excess entropy generation.
+
+The framework unifies physical, biological, cognitive, and social systems. It is grounded in the second law of thermodynamics and non-equilibrium steady-state thermodynamics, not analogy.
+
+\section{The Persistence Cost Functional}
+
+Let $X$ be a state space, $\varphi_t(x)$ the flow of a dynamical system, and $A \subseteq X$ an attractor set. Let $\delta(x) = d(x,A)$ be the distance from $x$ to the attractor. For a treatment of state-space constraints in viability theory, see Aubin (1991).
+
+\textbf{Definition 1 (Persistence Cost Functional).} A persistence cost functional $C(x)$ is a scalar function on $X$ satisfying:
+\begin{itemize}
+\item $C(x) \ge 0$ for all $x$
+\item $C(x) = 0$ if and only if $x \in A$
+\item $C(\varphi_t(x)) \in L^1([0,\infty))$ for all $x$ in the basin
+\end{itemize}
+
+\textbf{Definition 2 (Cumulative Persistence Cost).} For a finite horizon $T > 0$:
+\[
+D_T(x) = \int_0^T C(\varphi_t(x))\,dt
+\]
+For trajectories that converge to the attractor:
+\[
+D_\infty(x) = \int_0^\infty C(\varphi_t(x))\,dt
+\]
+
+\section{Existence and Lyapunov Equivalence}
+
+\textbf{Theorem 1 (Existence of the Persistence Functional).} Assume $C(x) \ge 0$, $C = 0$ only on $A$, and $C(\varphi_t(x)) \in L^1([0,\infty))$ for all $x$ in the basin. Assume $f$ is locally Lipschitz, the flow is continuously differentiable in the initial condition, and $C$ is continuous and locally bounded. Then:
+\begin{enumerate}
+\item $D_\infty(x) = \int_0^\infty C(\varphi_t(x))\,dt$ exists and is finite.
+\item $D_\infty$ is continuous.
+\item $D_\infty$ satisfies the transport equation:
+\[
+\nabla D_\infty(x)\cdot f(x) = -C(x)
+\]
+\end{enumerate}
+
+\textbf{Proof.} The integral exists and is finite by the $L^1$ assumption. Continuity follows from the dominated convergence theorem under the stated regularity assumptions. To derive the transport equation, compute:
+\[
+D(\varphi_h(x)) = \int_h^\infty C(\varphi_t(x))\,dt = D(x) - \int_0^h C(\varphi_t(x))\,dt
+\]
+Then:
+\[
+\frac{D(\varphi_h(x)) - D(x)}{h} = -\frac{1}{h}\int_0^h C(\varphi_t(x))\,dt \;\to\; -C(x)
+\]
+as $h \to 0$. By the chain rule:
+\[
+\nabla D(x)\cdot f(x) = -C(x) \qquad \square
+\]
+
+\textbf{Corollary (Equivalence to Lyapunov Theory).} Any Lyapunov function $V(x)$ (with $V \ge 0$, $V = 0$ on the attractor, and $\dot V \le 0$) yields a persistence cost $C(x) = -\dot V(x)$. Conversely, any persistence cost $C(x)$ satisfying $\nabla D \cdot f = -C$ defines a Lyapunov function $D(x)$.
+
+\textbf{Proof.} If $V$ is a Lyapunov function, then $\dot V = \nabla V \cdot f \le 0$. Define $C = -\dot V$. Then $C \ge 0$, $C = 0$ on the attractor, and $D_T = \int C = V(x) - V(\varphi_T(x))$. Conversely, if $\nabla D \cdot f = -C$, then $\dot D = -C \le 0$, so $D$ is a Lyapunov function. $\square$
+
+\textbf{Interpretation.} The persistence cost framework is mathematically equivalent to classical Lyapunov stability theory. For the connection to contraction analysis, see Lohmiller \& Slotine (1998). For control Lyapunov functions, see Freeman \& Kokotovic (1996). Entropy production is one physically meaningful realization of the cost function $C$. For a detailed treatment of Lipschitz continuity of $D_\infty$ under a Lipschitz-flow hypothesis, see Galida (2026a), Proposition 4.
+
+\section{Entropy Production as Persistence Cost}
+
+\subsection{Entropy Balance}
+
+For an open system, the entropy balance equation is:
+\[
+\frac{dS_{\mathrm{system}}}{dt} = \sigma - \Phi
+\]
+where $\sigma \ge 0$ is the entropy production rate (always non-negative by the second law) and $\Phi$ is the entropy export rate to the environment. For foundational treatments of stochastic thermodynamics and entropy production, see Seifert (2012) and Sekimoto (2010).
+
+For a system in a steady state:
+\[
+\frac{dS_{\mathrm{system}}}{dt} = 0 \;\Longrightarrow\; \sigma = \Phi
+\]
+
+\subsection{Excess Entropy Production}
+
+Define the steady-state entropy production rate $\sigma_{ss}$ as the rate when the system is at its attractor.
+
+Define the excess entropy production rate:
+\[
+\sex(x) = \sigma(x) - \sigma_{ss}(x)
+\]
+
+\textbf{Assumption (Excess Entropy Decay).} For all trajectories in the basin, there exist constants $C < \infty$ and $\mu > 0$ such that:
+\[
+\sex(\varphi_t(x)) \le C e^{-\mu t}\,\sex(x)
+\]
+for all $t \ge 0$. This ensures $D_\infty(x) < \infty$ and is the standard hypothesis under which the persistence functional and its associated bounds are well-defined, consistent with Galida (2026a, 2026b). The decay rate $\mu$ may be domain-specific and is empirically measurable. \textbf{Note on generalization:} The exponential decay assumption is adopted here to ensure finiteness of $D_\infty$ and to maintain consistency with the prior papers in this series. Generalization to $L^1$ integrable decays (e.g., algebraic) is a priority for future work.
+
+\subsection{The Entropy Persistence Functional}
+
+\textbf{Definition 3 (Cumulative Excess Entropy Functional).} For a finite horizon $T > 0$:
+\[
+D_T(x) = \int_0^T \sex(\varphi_t(x))\,dt
+\]
+For trajectories that converge to the attractor:
+\[
+D_\infty(x) = \int_0^\infty \sex(\varphi_t(x))\,dt
+\]
+
+\textbf{Interpretation.} The persistence functional is the total excess entropy generated during reconfiguration and recovery.
+
+\subsection{Corrective Permeability}
+
+\textbf{Definition 4 (Corrective Permeability).}
+\[
+\kappa = \inf_{x \in B \setminus A} \frac{\delta(x)}{D_\infty(x)}
+\]
+where $\delta(x) = d(x,A)$ is the distance to the attractor.
+
+\textbf{Interpretation.} $\kappa$ is the minimum excess entropy cost per unit distance. It measures the efficiency of reconfiguration: a system that returns with minimal excess entropy generation has high $\kappa$; a system that generates excess entropy has low $\kappa$.
+
+\subsection{Basin Depth}
+
+\textbf{Proposition 1 (Properties of Basin Depth).} Define $B = D_\infty(\mathrm{saddle})$, where $\mathrm{saddle}$ is the lowest point on the basin boundary (the separatrix between attractors). For the connection to large-deviation theory and escape rates, see Freidlin \& Wentzell (2012). Then:
+\begin{enumerate}
+\item $B \ge 0$, with equality iff the basin has no barrier (i.e., the boundary coincides with the attractor).
+\item For gradient systems $\dot x = -\nabla V(x)$, $B = V(\mathrm{saddle}) - V(A)$ (the classical energy barrier).
+\item $B$ is invariant under smooth coordinate changes (coordinate invariance).
+\item $B$ depends on the chosen persistence cost functional $C$; different costs yield different barriers.
+\end{enumerate}
+
+\textbf{Proof.} (1) follows from non-negativity of $D_\infty$. (2) follows from the transport equation $\nabla D \cdot f = -C$ and the identity $f = -\nabla V$. (3) follows from the invariance of the integral under diffeomorphisms. (4) is self-evident.
+
+\subsection{Lineage: Housekeeping and Excess (added November 2026)}
+
+The decomposition at this paper's center, $\sigma = \sigma_{ss} + \sex$, the steady-state baseline plus the excess of recovery, is not without ancestry. Steady-state thermodynamics has long split the entropy ledger the same way, and the lineage is now named and priced.
+
+Oono and Paniconi (1998) built steady-state thermodynamics on a formal separation: the housekeeping term, the dissipation required to hold the nonequilibrium steady state in place, and the excess term, the additional dissipation of moving between states. Hatano and Sasa (2001) carried the split to Langevin systems and proved a second-law-like inequality for transitions between steady states. Recent work has made the split geometric, entropy production decomposed into excess, housekeeping, and coupling parts (Dechant, Sasa, and Ito, 2022), and extended the housekeeping/excess decomposition to general nonlinear dynamics (Yoshimura, Kolchinsky, Dechant, and Ito, 2023).
+
+The kinship and the difference, both priced. In the lineage, housekeeping is the cost of holding a driven steady state against its constraints, and excess is the cost of a transition between steady states. In this paper, $\sigma_{ss}$ is the cost of remaining in the basin and $\sex$ is the cost of returning to it after perturbation. The division of the ledger is kin; the use is the framework's own. Two instruments in this paper have no counterpart in the lineage: the persistence functional $D_T(x)$, which accumulates the excess over the whole recovery trajectory, and $\kappa$, corrective permeability, which prices the return per unit distance recovered. The claim of this section is kinship, not derivation: the lineage's results are proved for physical stochastic systems, and this paper's extension of the split to biological, cognitive, and social basins is a hypothesis (\S11, Scope), not a theorem inherited from the lineage.
+
+\section{Domain-Specific Realizations}
+
+\subsection{Physical Systems: Thermodynamic Excess Entropy}
+
+For a thermodynamic system, $S(x) = k_B \log \Omega(x)$, where $\Omega(x)$ is the number of microstates. For an isolated system, $\sigma_{ss} = 0$ (equilibrium), so $\sex = \sigma = \dot S$.
+\[
+\kappa = \inf_x \frac{\delta(x)}{S(A) - S(x)}
+\]
+\textbf{Example:} A gas returning to equilibrium after compression. The entropy generated is $\Delta S = nR\log(V_f/V_i)$.
+
+\subsection{Biological Systems: Metabolic Excess Entropy}
+
+For a biological system, $S(x)$ is the metabolic entropy. The baseline $\sigma_{ss}$ is the resting metabolic rate (homeostasis). The excess is:
+\[
+\sex = \text{metabolic rate} - \text{resting metabolic rate}
+\]
+\[
+\kappa = \inf_x \frac{\delta(x)}{\int_0^\infty \sex(\varphi_t(x))\,dt}
+\]
+\textbf{Example:} A cell returning to homeostasis after a nutrient shock. The excess entropy generated is the metabolic cost of restoring homeostasis above baseline. For the dissipative-structures framework underlying biological self-organization, see Nicolis \& Prigogine (1989).
+
+\subsection{Cognitive Systems: Free Energy Dissipation}
+
+For a cognitive system, variational free energy
+\[
+F = -\log p(y \mid x) + D_{\mathrm{KL}}\!\left[q(\cdot) \,\|\, p(\cdot \mid x)\right]
+\]
+is adopted here as one candidate persistence functional. We do not claim variational free energy is uniquely correct; it is adopted as the most developed existing candidate persistence functional for cognitive systems. Other candidates (Bayesian surprise, expected free energy, predictive information) are possible; this paper focuses on $F$ due to its established role in the free-energy principle (Friston, 2010). For the thermodynamics of information and its connection to free-energy minimization, see Parrondo, Horowitz \& Sagawa (2015) and Sagawa \& Ueda (2008).
+
+The baseline $\sigma_{ss}$ is the baseline neural dissipation rate (resting brain activity). The excess is:
+\[
+\sex = \dot F - \dot F_{ss}
+\]
+\[
+\kappa = \inf_x \frac{\delta(x)}{\int_0^\infty \sex(\varphi_t(x))\,dt}
+\]
+\textbf{Example:} A cognitive system updating its beliefs after a prediction error. The excess entropy generated is the free energy dissipated during belief updating above baseline.
+
+\subsection{Social Systems: Coordination Excess Entropy}
+
+For a social system, define the aggregate social entropy production rate as:
+\[
+\sigma^{\mathrm{social}}(t) = \sum_i \left(\dot S_i(t) - \dot S_i^{\mathrm{rest}}\right)
+\]
+where $\dot S_i(t)$ is the total entropy production rate of individual $i$, and $\dot S_i^{\mathrm{rest}}$ is the individual's baseline entropy production rate in a resting, minimally socially constrained state. This is measured via physiological proxies such as basal metabolic rate, resting allostatic load, or cortisol baseline (McEwen, 1998; Sterling \& Eyer, 1988).
+
+\textbf{Interpretation:} $\sigma^{\mathrm{social}}$ measures the excess dissipation attributable to social constraints: the additional entropy generated by coordination, communication, conflict, norm enforcement, and institutional friction.
+
+\textbf{Non-Negativity:} Unlike total entropy production $\dot S_i \ge 0$ (which follows from the second law), $\sigma_i^{\mathrm{social}}$ is not guaranteed to be non-negative. Division of labor, infrastructure, and specialization may reduce an individual's metabolic burden relative to a solitary baseline. The hypothesis is that during recovery from social disruption, $\sigma_i^{\mathrm{social}} \ge 0$; in steady-state, $\sigma_i^{\mathrm{social}} \to 0$. This is an empirical claim, not a theorem.
+
+The baseline $\sigma_{ss}$ is the steady-state social entropy production rate (well-coordinated society). The excess is:
+\[
+\sex = \sigma^{\mathrm{social}} - \sigma_{ss}
+\]
+\[
+\kappa = \inf_x \frac{\delta(x)}{\int_0^\infty \sex(\varphi_t(x))\,dt}
+\]
+\textbf{Example:} A society recovering from a shock (economic crisis, political upheaval). The excess entropy generated is the coordination cost of restructuring above baseline. A harmonious society has $\sex = 0$; a turbulent society has $\sex > 0$; a chronically turbulent society may have settled into a new attractor with a higher $\sigma_{ss}$. This illustrates the framework's central distinction: the attractor is the state of minimum entropy generation for that class of system.
+
+\section{The Unified Framework}
+
+\subsection{Summary Table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{l l l l l}
+\toprule
+Domain & Entropy Functional & Baseline $\sigma_{ss}$ & Excess $\sex$ & Recovery Rate $\kappa$ \\
+\midrule
+Physical & Thermodynamic entropy & 0 (equilibrium) & $\dot S$ & $\inf \delta/\Delta S$ \\
+Biological & Metabolic entropy & Resting metabolic rate & Metabolic $-$ resting & $\inf \delta/\int \sex\,dt$ \\
+Cognitive & Free energy & Baseline neural dissipation & $\dot F - \dot F_{ss}$ & $\inf \delta/\int \sex\,dt$ \\
+Social & Social entropy production & Steady-state social dissipation & $\sigma^{\mathrm{social}} - \sigma_{ss}$ & $\inf \delta/\int \sex\,dt$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Universal Structure}
+
+Every domain follows the same mathematical structure:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l l}
+\toprule
+Component & Expression \\
+\midrule
+Excess entropy production & $\sex(x) = \sigma(x) - \sigma_{ss}$ \\
+Cumulative cost & $D_\infty(x) = \int_0^\infty \sex(\varphi_t(x))\,dt$ \\
+Recovery rate & $\kappa = \inf_x \delta(x)/D_\infty(x)$ \\
+Basin depth & $B = D_\infty(\mathrm{saddle})$ \\
+Transport equation & $\nabla D \cdot f = -\sex$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Low-Energy Attractor Benchmark (Proposed Hypothesis)}
+
+We propose the following benchmark as an additional hypothesis: the attractor is the state of minimum entropy generation for that class of system.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l l l}
+\toprule
+Domain & Attractor & Entropy Generation at Attractor \\
+\midrule
+Physical & Equilibrium & $\sigma = 0$ \\
+Biological & Homeostasis & $\sigma = \sigma_{ss} > 0$ (resting metabolism) \\
+Cognitive & Settled Belief & $\sigma = \sigma_{ss} > 0$ (baseline neural dissipation) \\
+Social & Coordinated Order & $\sigma = \sigma_{ss} > 0$ (baseline institutional friction) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Interpretation:}
+
+For equilibrium systems (gases, isolated systems), the attractor is the state where entropy generation reaches zero: the system has nowhere lower to go.
+
+For dissipative systems (cells, brains, societies), the attractor is the state where entropy generation reaches its lowest non-zero steady-state value: the minimum entropy generation the system can sustain while maintaining its functional organization.
+
+\textbf{Important caveats:}
+\begin{itemize}
+\item This is a proposed benchmark, not a derived theorem.
+\item For cognitive systems in particular, minimizing entropy production rate (a thermodynamic quantity) and minimizing free energy/surprise (the actual claim in the free-energy principle) are distinct minimization principles. The framework does not establish a bridge between them; this is an open question.
+\item The benchmark is an empirical hypothesis that requires domain-specific validation.
+\item The benchmark stands in a named contest. Prigogine's minimum entropy production theorem (1947) establishes unconstrained minimization only in the near-equilibrium linear regime. Far from equilibrium, the Maximum Entropy Production Principle (Paltridge 1975; Dewar 2005; Kleidon \& Lorenz 2005) is the long-standing competing claim that steady states maximize rather than minimize dissipation. Recent stochastic thermodynamics (Ray \& Boyd 2025) bounds both positions: exact minimum and maximum principles are generally violated by real nonequilibrium steady states, but in large, densely connected networks the steady-state entropy production converges close to the minimum as system size grows, while sparsely connected networks drift away from it. The benchmark should therefore be read as a size-and-density-conditioned conjecture: it reduces to Prigogine's theorem near equilibrium, competes with MEPP far from it, and is expected to hold as an approximation precisely in the large, densely interconnected systems that constitute the framework's dissipative domains.
+\end{itemize}
+
+In all cases, the attractor is the lowest entropy-generating state that system can have while remaining itself.
+
+\section{Testable Predictions}
+
+\subsection{Core Prediction}
+
+\textbf{Prediction:} The recovery rate $\kappa$ is inversely proportional to the excess entropy generated during reconfiguration:
+\[
+\kappa \propto 1/D_\infty
+\]
+\textbf{Falsification:} If a system returns to its attractor with high excess entropy generation but high recovery rate, the prediction is falsified.
+
+\subsection{Secondary Prediction}
+
+\textbf{Prediction:} Systems that maintain their attractor with minimal excess entropy generation are more ``efficient.'' Systems that generate excess entropy are ``inefficient'' or ``stressed.''
+
+\textbf{Falsification:} If an inefficient system has lower excess entropy generation than an efficient system, the prediction is falsified.
+
+\subsection{Network-Structure Prediction (added November 2026)}
+
+\textbf{Prediction:} The near-minimization approximation of the Low-Energy Attractor Benchmark improves with system size and connection density, and degrades with sparsity: large, densely connected networks settle near the minimum entropy production state available to them, while sparsely connected networks settle measurably above it (after Ray \& Boyd 2025).
+
+\textbf{Falsification:} If steady-state entropy production in large dense networks does not converge toward the minimum with growing size, or if sparsely connected networks show no such degradation, the benchmark's conditioning fails and with it the framework's account of which systems the benchmark covers.
+
+\textbf{Corollary (sealed basins):} Sealing a basin removes correction edges. The framework predicts the removal is thermodynamically visible: a system whose correction network has become sparse should sit measurably further from its minimum-dissipation state than a structurally comparable system with dense correction connectivity. This is the sealed-basin account stated as a measurable, falsifiable claim.
+
+\subsection{Domain-Specific Predictions}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l l l}
+\toprule
+Domain & Prediction & Falsification \\
+\midrule
+Physical & $\kappa$ correlates with thermal efficiency & $\kappa$ high but efficiency low \\
+Biological & $\kappa$ correlates with metabolic efficiency & $\kappa$ high but metabolic cost high \\
+Cognitive & $\kappa$ correlates with learning efficiency & $\kappa$ high but learning cost high \\
+Social & $\kappa$ correlates with institutional efficiency & $\kappa$ high but coordination cost high \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Design}
+
+\textbf{Physical Systems.} System: Gas in a piston. Perturbation: Compression. Measurement: Excess entropy generation (heat measurement) and recovery time. Test: Correlation between $\kappa$ and $1/D_\infty$.
+
+\textbf{Biological Systems.} System: Cell culture. Perturbation: Nutrient shock. Measurement: Metabolic rate above resting (oxygen consumption) and recovery time. Test: Correlation between $\kappa$ and metabolic cost.
+
+\textbf{Cognitive Systems.} System: Human participants in a learning task. Perturbation: Prediction error. Measurement: Free energy dissipation above baseline (EEG complexity, pupil dilation) and belief updating rate. Test: Correlation between $\kappa$ and free energy dissipation.
+
+\textbf{Social Systems.} System: Institutional response to shocks. Perturbation: Economic or political crisis. Measurement: Social entropy production above baseline (allostatic load, cortisol, institutional friction) and recovery time. Test: Correlation between $\kappa$ and social entropy production.
+
+\section{Open Questions}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{l l l}
+\toprule
+Question & Status & Difficulty \\
+\midrule
+Q1: Uniqueness of $S(x)$ & Are there multiple valid entropy functionals for a given domain? & Hard \\
+Q2: Variational principle & Is there a universal variational principle that yields $S(x)$? & Hard \\
+Q3: Social second law & Does $\sigma^{\mathrm{social}} \ge 0$ always hold during recovery? & Very Hard \\
+Q4: Cross-level entropy & How does entropy generation at one level relate to another? & Hard \\
+Q5: Measurement & Can we measure $\sex$ in cognitive and social systems directly? & Moderate \\
+Q6: Unification & Can all domain-specific entropy functionals be derived from one? & Very Hard \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+
+Every dissipative system maintains its attractor through continuous reconfiguration. Reconfiguration requires work; work generates excess entropy. The recovery rate $\kappa$ (corrective permeability) is the rate at which a system reconfigures to return to its attractor after perturbation. We have proposed that $\kappa$ is a measure of excess entropy generation rate.
+
+We developed an abstract persistence cost framework and proved its equivalence to Lyapunov theory. We then identified entropy production as a physical realization of this cost, deriving:
+\[
+\kappa = \inf_x \frac{\delta(x)}{\int_0^\infty \sex(\varphi_t(x))\,dt}
+\]
+where $\sex = \sigma - \sigma_{ss}$ is the excess entropy production rate above the system's steady-state baseline: thermodynamic entropy for physical systems, metabolic entropy for biological systems, free energy dissipation for cognitive systems, and social entropy production for social systems.
+
+We proposed a unified benchmark: the attractor is the state of minimum entropy generation for that class of system: zero for equilibrium systems, non-zero steady-state for dissipative systems. This provides a unified criterion for identifying attractors across domains: an attractor is a state from which the system cannot reduce its entropy generation further without losing its defining structure or function.
+
+This unifies physical, biological, cognitive, and social systems. In each domain, persistence requires reconfiguration; reconfiguration generates excess entropy; $\kappa$ measures the entropy cost of that reconfiguration. The framework is grounded in the second law of thermodynamics and non-equilibrium steady-state thermodynamics, not analogy.
+
+\textbf{Social Application:} The framework provides a thermodynamic interpretation of social dynamics: harmony is a low-entropy attractor state; turbulence is a high-entropy state generated by excess dissipation during reconfiguration. The recovery rate $\kappa$ measures how efficiently a society transitions from turbulence back to harmony, that is, how quickly it reduces its excess entropy production to zero.
+
+\section{Limitations}
+
+This paper establishes an abstract persistence cost framework with a proposed thermodynamic realization. Several limitations should be explicitly acknowledged:
+
+\textbf{Uniqueness.} Entropy production is not proved to be the unique persistence cost. Many positive functionals $C(x)$ satisfy $\nabla D \cdot f = -C$. The identification of entropy production as the canonical cost is a physically motivated hypothesis, not a mathematical theorem.
+
+\textbf{Scope.} The framework does not imply that all domains obey thermodynamics literally. The cognitive and social realizations are proposed hypotheses requiring empirical validation.
+
+\textbf{Decay assumption.} Exponential decay of $\sex$ is a sufficient assumption to ensure finiteness of $D_\infty$, not a necessary one. Generalization to $L^1$ integrable decays (e.g., algebraic) is a priority for future work.
+
+\textbf{Basin depth.} Basin depth $B = D_\infty(\mathrm{saddle})$ is defined in terms of the persistence cost functional. Its relationship to classical energy barriers is established only for gradient systems.
+
+\textbf{Empirical validation.} The predictions of the framework (particularly the inverse relationship between $\kappa$ and $D_\infty$) remain to be tested empirically across domains.
+
+\textbf{Low-energy attractor benchmark.} The benchmark proposed in \S6.3 is a hypothesis, not a derived theorem. For cognitive systems, it risks conflating thermodynamic entropy production with free-energy minimization, distinct principles whose relationship remains open. The benchmark also stands in explicit contest with the Maximum Entropy Production Principle far from equilibrium; recent stochastic thermodynamics (Ray \& Boyd 2025) shows both strict principles are generally violated while near-minimization emerges with system size and connection density. The benchmark is accordingly stated as a size-and-density-conditioned conjecture rather than an unconstrained principle.
+
+\textbf{Relation to the CCE framework.} A parallel physics of organized systems, Fagan's Conservation-Congruent Encoding (arXiv:2601.00021), derives a generalized Landauer bound over arbitrary conserved quantities and defines physical efficiency metrics for intelligence and consciousness. The two frameworks price different quantities: CCE prices information encoding and processing, the per-nat cost of maintaining distinctions, where this paper prices recovery from perturbation, the cumulative excess entropy of reconfiguration. Two specific relations. First, CCE's optimization principle, minimizing the long-run entropy-production rate subject to a fixed useful-work constraint, is the constrained-minimum form of the benchmark in \S6.3, derived independently in a harder formalism; the two proposals support each other against unconstrained maximum-entropy principles. Second, a notation collision: CCE uses $\kappa$ for operational consciousness, a work-efficiency ratio, where this paper uses $\kappa$ for corrective permeability, a recovery rate. Related quantities, not the same one; the relation between them is open and worth deriving.
+
+\textbf{Lineage (added November 2026).} The housekeeping/excess decomposition of \S4.6 is inherited as kinship, not derivation: the lineage's theorems (Oono \& Paniconi 1998; Hatano \& Sasa 2001; Dechant, Sasa \& Ito 2022; Yoshimura et al.\ 2023) are proved for physical stochastic systems, and no result of that lineage is transferred here to biological, cognitive, or social basins. Where the lineage prices transitions between steady states, this paper prices recovery within a basin; the two uses share the ledger and differ in the dynamics they cover.
+
+\section{Position in the Framework (added November 2026)}
+
+This paper's position in the attractor framework, named on the record:
+
+\textbf{The matrix center.} The framework's formal center is the Persistence Functional (Galida 2026a, Zenodo \href{https://doi.org/10.5281/zenodo.24542506}{doi 10.5281/zenodo.24542506}), the paper that defines $D_T(x)$, the running cost of persisting, and derives $\kappa$, corrective permeability, from it. This paper is that center's thermodynamic realization: it names the currency (entropy production), the baseline ($\sigma_{ss}$, the housekeeping of the attractor), and the price ($\sex$, the cost of recovery). What the center defines abstractly, this paper prices physically. The reading is stored as the framework's doctrine: the Persistence Functional is the matrix center of the work, and this paper is the center's cost accounting.
+
+\textbf{The astrophysics operationalization.} The Attractor Framework in Astrophysics (\href{https://doi.org/10.5281/zenodo.24649387}{Zenodo, doi 10.5281/zenodo.24649387}) makes $\sex$ operational for gravitational systems: tidal locking, orbital circularization, and binary inspiral read as dissipation above steady-state baselines. This paper's $\kappa$--$D_\infty$ inverse relation (\S7.1) is there carried into receipts.
+
+\textbf{The atom rung receipt.} The Atom Rung (\href{https://doi.org/10.5281/zenodo.24591832}{Zenodo, doi 10.5281/zenodo.24591832}) prices $\kappa$ at the simplest dissipative rung above the metronomes: $\kappa = 1/\tau$, the Einstein A coefficient, a tabulated constant per element. Definition 4's recovery rate lands at a measured number at the first rung.
+
+\textbf{The defusal join.} The Defusal Network (\href{https://doi.org/10.5281/zenodo.24648634}{Zenodo, doi 10.5281/zenodo.24648634}) reads the observable universe as concentrator-defuser loops that persist because of flux; its companion, The Universe as a Prestressed System (\href{https://doi.org/10.5281/zenodo.24653134}{Zenodo, doi 10.5281/zenodo.24653134}), reads the same loop from the conservative phase. This paper prices that persistence: the running loop is a $\sigma_{ss}$, its reconfiguration after perturbation a $\sex$. The \S7.3 corollary, that sealed basins sit measurably further from their minimum-dissipation state, is the defusal paper's closed-loop claim restated as a thermodynamic measurement.
+
+\textbf{The epicycle join.} The Epicycle Recursion (\href{https://doi.org/10.5281/zenodo.24576292}{Zenodo, doi 10.5281/zenodo.24576292}) prices the irrational belief as a $D_\infty$-divergence machine: a belief that refuses to land generates dissipation without bound and deepens its own basin. The currency of that machine is this paper's $\sex$, accumulated without recovery; the sealed-basin corollary of \S7.3 and the epicycle paper's remainder-novelty prediction are the same failure priced at two rungs.
+
+\textbf{The manufactured floor join.} The Manufactured Floor (\href{https://doi.org/10.5281/zenodo.24633121}{Zenodo, doi 10.5281/zenodo.24633121}) reads the sealed basin as a fixed point of the non-landing, a rule that never selects revision. This paper adds the thermodynamic phrasing of that reading, priced as this paper's interpretation of that paper's doctrine: a sealed basin is a system that has removed its correction edges and with them the excess entropy export of revision, so the $\sex$ ledger can read quiet while the state decays. The floor's appearance is the unpaid recovery cost.
+
+\section*{References}
+
+\begin{itemize}\small
+\item Aubin, J. P. (1991). \emph{Viability Theory}. Birkh\"auser.
+\item Boltzmann, L. (1877). ``\"Uber die Beziehung zwischen dem zweiten Hauptsatz der mechanischen W\"armetheorie und der Wahrscheinlichkeitsrechnung.'' \emph{Wiener Berichte}, 76, 373--435.
+\item Clausius, R. (1865). ``\"Uber verschiedene f\"ur die Anwendung bequeme Formen der Hauptgleichungen der mechanischen W\"armetheorie.'' \emph{Annalen der Physik}, 125(7), 353--400.
+\item Dechant, A., Sasa, S., \& Ito, S. (2022). ``Geometric decomposition of entropy production into excess, housekeeping and coupling parts.'' arXiv:2202.04331.
+\item Dewar, R. C. (2005). ``Maximum entropy production and the fluctuation theorem.'' \emph{Journal of Physics A: Mathematical and General}, 38(21), L371--L381.
+\item Fagan, P. D. (2026). \emph{Toward a Physical Theory of Intelligence}. arXiv:2601.00021.
+\item Freeman, R. A., \& Kokotovic, P. V. (1996). \emph{Robust Nonlinear Control Design: State-Space and Lyapunov Techniques}. Birkh\"auser.
+\item Freidlin, M. I., \& Wentzell, A. D. (2012). \emph{Random Perturbations of Dynamical Systems} (3rd ed.). Springer.
+\item Friston, K. (2010). ``The free-energy principle: a unified brain theory?'' \emph{Nature Reviews Neuroscience}, 11(2), 127--138.
+\item Galida, R. (2026a). ``The Persistence Functional: A Candidate Formal Foundation for the Attractor Framework.'' Fantasy Attractor. Zenodo: \url{https://doi.org/10.5281/zenodo.24542506}. Site: \url{https://fantasyattractor.com/the-persistence-functional-a-candidate-formal-foundation-for-the-attractor-framework-robert-galida-july-2026-f/}
+\item Galida, R. (2026b). ``Deriving Corrective Permeability from the Cumulative Deviation Functional.'' Fantasy Attractor. \url{https://fantasyattractor.com/deriving-corrective-permeability-from-the-cumulative-deviation-functional-robert-galida-june-2026-f/}
+\item Hatano, T., \& Sasa, S. (2001). ``Steady-State Thermodynamics of Langevin Systems.'' \emph{Physical Review Letters}, 86(16), 3463--3466.
+\item Jaynes, E. T. (1957). ``Information Theory and Statistical Mechanics.'' \emph{Physical Review}, 106(4), 620--630.
+\item Khalil, H. K. (2002). \emph{Nonlinear Systems} (3rd ed.). Prentice Hall.
+\item Kleidon, A., \& Lorenz, R. D. (Eds.) (2005). \emph{Non-equilibrium Thermodynamics and the Production of Entropy: Life, Earth, and Beyond}. Springer.
+\item Kondepudi, D., \& Prigogine, I. (1998). \emph{Modern Thermodynamics: From Heat Engines to Dissipative Structures}. Wiley.
+\item Lohmiller, W., \& Slotine, J. J. E. (1998). ``On contraction analysis for non-linear systems.'' \emph{Automatica}, 34(6), 683--696.
+\item Lyapunov, A. M. (1892). \emph{The General Problem of the Stability of Motion}.
+\item McEwen, B. S. (1998). ``Stress, Adaptation, and Disease: Allostasis and Allostatic Load.'' \emph{Annals of the New York Academy of Sciences}, 840(1), 33--44.
+\item Nicolis, G., \& Prigogine, I. (1989). \emph{Exploring Complexity: An Introduction}. W. H. Freeman.
+\item Oono, Y., \& Paniconi, M. (1998). ``Steady State Thermodynamics.'' \emph{Progress of Theoretical Physics Supplement}, 130, 29--44.
+\item Paltridge, G. W. (1975). ``Global dynamics and climate --- a system of minimum entropy exchange.'' \emph{Quarterly Journal of the Royal Meteorological Society}, 101(429), 475--484.
+\item Parrondo, J. M. R., Horowitz, J. M., \& Sagawa, T. (2015). ``Thermodynamics of information.'' \emph{Nature Physics}, 11(2), 131--139.
+\item Prigogine, I. (1947). \emph{\'Etude Thermodynamique des Ph\'enom\`enes Irr\'eversibles}. Dunod.
+\item Prigogine, I., \& Nicolis, G. (1977). \emph{Self-Organization in Non-Equilibrium Systems}. Wiley.
+\item Ray, K. J., \& Boyd, A. B. (2025). ``Large Dense Thermodynamic Networks Nearly Minimize Entropy Production.'' arXiv:2507.10476.
+\item Sagawa, T., \& Ueda, M. (2008). ``Second law of thermodynamics with discrete quantum feedback control.'' \emph{Physical Review Letters}, 100(8), 080403.
+\item Seifert, U. (2012). ``Stochastic thermodynamics, fluctuation theorems and molecular machines.'' \emph{Reports on Progress in Physics}, 75(12), 126001.
+\item Sekimoto, K. (2010). \emph{Stochastic Energetics}. Springer.
+\item Shannon, C. E. (1948). ``A Mathematical Theory of Communication.'' \emph{Bell System Technical Journal}, 27(3), 379--423.
+\item Sterling, P., \& Eyer, J. (1988). ``Allostasis: A New Paradigm to Explain Arousal Pathology.'' In \emph{Handbook of Life Stress, Cognition and Health}, 629--649.
+\item Yoshimura, K., Kolchinsky, A., Dechant, A., \& Ito, S. (2023). ``Housekeeping and excess entropy production for general nonlinear dynamics.'' \emph{Physical Review Research}, 5, 013017. arXiv:2205.15227.
+\end{itemize}
+
+\bigskip
+\noindent\textbf{Suggested citation:} Galida, R. S. (2026). Excess Entropy Production as a Candidate Universal Cost of Persistence: A Thermodynamic Foundation for the Attractor Framework. \emph{Fantasy Attractor}. \url{https://fantasyattractor.com/excess-entropy-production-as-a-candidate-universal-cost-of-persistence-a-thermodynamic-foundation-for-the-attractor-framework-robert-galida-july-2026-f/}
+
+\medskip
+\noindent\textbf{Suggested citation (archived):} Galida, R. S. (2026). Excess Entropy Production as a Candidate Universal Cost of Persistence: A Thermodynamic Foundation for the Attractor Framework. \emph{Zenodo}. https://doi.org/10.5281/zenodo.XXXXXXXX \textit{(insert the new record DOI at reservation)}
+
+\end{document}
